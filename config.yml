@@ -1,0 +1,62 @@
+# Server configuration
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080
+  adminConnectors:
+    - type: http
+      port: 8081
+
+# Database configuration
+database:
+  # the name of your JDBC driver
+  driverClass: com.mysql.cj.jdbc.Driver
+
+  # the username
+  user: root
+
+  # the password
+  password: 1234
+
+  # the JDBC URL
+  url: jdbc:mysql://localhost:3306/DropWizard1?useSSL=false&serverTimezone=UTC
+
+  # properties to pass to the JDBC driver
+  properties:
+    charSet: UTF-8
+    hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
+
+  # the maximum amount of time to wait on an empty pool before throwing an exception
+  maxWaitForConnection: 1s
+
+  # the SQL query to run when validating a connection's liveness
+  validationQuery: "/* MyApplication Health Check */ SELECT 1"
+
+  # the timeout before a connection validation queries fail
+  validationQueryTimeout: 3s
+
+  # the minimum number of connections to keep open
+  minSize: 8
+
+  # the maximum number of connections to keep open
+  maxSize: 32
+
+  # whether or not idle connections should be validated
+  checkConnectionWhileIdle: false
+
+  # the amount of time to sleep between runs of the idle connection validation, abandoned cleaner and idle pool resizing
+  evictionInterval: 10s
+
+  # the minimum amount of time a connection must sit idle in the pool before it is eligible for eviction
+  minIdleTime: 1 minute
+
+# Logging configuration
+logging:
+  level: INFO
+  loggers:
+    com.example: DEBUG
+    org.hibernate.SQL: DEBUG
+  appenders:
+    - type: console
+      threshold: DEBUG
+      target: stdout
